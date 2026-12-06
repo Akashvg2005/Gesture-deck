@@ -1,0 +1,73 @@
+.reticle {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 34px;
+  height: 34px;
+  margin-left: -17px;
+  margin-top: -17px;
+  pointer-events: none;
+  z-index: 34;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity var(--dur-fast) var(--ease-out);
+}
+
+.hidden {
+  opacity: 0;
+}
+
+.ring {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1.5px solid var(--accent);
+  transition:
+    width var(--dur-fast) var(--ease-out),
+    height var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out);
+}
+
+.ringPinch {
+  width: 6px;
+  height: 6px;
+  background: var(--accent);
+}
+
+.cooldownSvg {
+  position: absolute;
+  inset: 0;
+  width: 34px;
+  height: 34px;
+  transform: rotate(-90deg);
+}
+
+.cooldownCircle {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1;
+  stroke-dasharray: 94.25;
+  stroke-dashoffset: 0;
+  animation: cooldownClose var(--cooldown-dur, 700ms) linear forwards;
+}
+
+@keyframes cooldownClose {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: 94.25;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ring {
+    transition: none;
+  }
+
+  .cooldownCircle {
+    animation: none;
+    stroke-dashoffset: 94.25;
+  }
+}

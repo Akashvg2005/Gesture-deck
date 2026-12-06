@@ -1,0 +1,51 @@
+.wrapper {
+  position: fixed;
+  top: var(--space-6);
+  left: var(--space-8);
+  z-index: 30;
+  pointer-events: none;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  opacity: 0;
+}
+
+.chipVisible {
+  opacity: 1;
+  transition: opacity var(--dur-fast) var(--ease-out);
+}
+
+.chipFadingOut {
+  opacity: 0;
+  transition: opacity 300ms var(--ease-out);
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex-shrink: 0;
+}
+
+.label {
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-label);
+  color: var(--text-secondary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chipVisible {
+    transition: opacity 200ms linear;
+  }
+
+  .chipFadingOut {
+    transition: opacity 200ms linear;
+  }
+}

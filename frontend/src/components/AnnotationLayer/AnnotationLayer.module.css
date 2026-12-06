@@ -1,0 +1,34 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 18;
+  pointer-events: none;
+  filter: drop-shadow(0 0 6px var(--accent-soft));
+}
+
+.drawable {
+  pointer-events: auto;
+  cursor: crosshair;
+}
+
+.erasable {
+  pointer-events: auto;
+  cursor: cell;
+}
+
+.stroke {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 3px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.eraserCursor {
+  fill: var(--accent-soft);
+  stroke: var(--text-primary);
+  stroke-width: 1.5px;
+  pointer-events: none;
+}

@@ -1,0 +1,15 @@
+services:
+  converter:
+    build: ./converter
+    ports:
+      - "3001:3001"
+    environment:
+      - PORT=3001
+      - ALLOWED_ORIGIN=${ALLOWED_ORIGIN:-}
+      - MAX_UPLOAD_MB=${MAX_UPLOAD_MB:-50}
+      - MAX_CONCURRENT_CONVERSIONS=${MAX_CONCURRENT_CONVERSIONS:-2}
+    deploy:
+      resources:
+        limits:
+          memory: 1536M
+    restart: unless-stopped

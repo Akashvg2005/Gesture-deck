@@ -1,0 +1,63 @@
+.strip {
+  position: fixed;
+  left: var(--space-6);
+  right: var(--space-6);
+  bottom: calc(56px + var(--space-6) + var(--space-4));
+  height: 96px;
+  z-index: 33;
+  padding: var(--space-2) var(--space-3);
+  background: var(--bg-panel);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-panel);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.thumbBtn {
+  flex: 0 0 auto;
+  height: 76px;
+  aspect-ratio: 16 / 9;
+  padding: 0;
+  border: 1px solid var(--hairline);
+  border-radius: 6px;
+  background: var(--bg-stage);
+  overflow: hidden;
+  position: relative;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color var(--dur-fast) var(--ease-out);
+}
+
+.thumbBtn:hover {
+  border-color: var(--text-secondary);
+}
+
+.thumbActive {
+  border: 2px solid var(--accent);
+}
+
+.thumbCanvas,
+.thumbImg {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.thumbNumber {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-secondary);
+}
+
+.thumbActive .thumbNumber {
+  color: var(--accent);
+}

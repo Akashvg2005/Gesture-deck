@@ -1,0 +1,22 @@
+{
+  "name": "gesturedeck-converter",
+  "version": "0.1.0",
+  "private": true,
+  "description": "GestureDeck (GD) Office-to-PDF conversion and PPTX speaker notes service",
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "fast-xml-parser": "^4.5.3",
+    "jszip": "^3.10.1",
+    "multer": "^1.4.5-lts.1"
+  },
+  "devDependencies": {
+    "supertest": "^7.0.0",
+    "vitest": "^3.0.7"
+  }
+}

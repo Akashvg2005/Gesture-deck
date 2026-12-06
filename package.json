@@ -1,0 +1,11 @@
+{
+  "name": "gesturedeck",
+  "private": true,
+  "version": "0.1.0",
+  "description": "GestureDeck (GD) — Browser-based, gesture-controlled presentation platform",
+  "scripts": {
+    "dev": "npm --prefix frontend run dev",
+    "build": "npm --prefix frontend run build",
+    "test": "npm --prefix frontend run test"
+  }
+}

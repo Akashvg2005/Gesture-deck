@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+frontend/node_modules/
+converter/node_modules/
+
+# Build outputs
+dist/
+frontend/dist/
+frontend/.vite/
+*.tsbuildinfo
+
+# Environment files
+.env
+.env.local
+.env.*.local
+frontend/.env
+frontend/.env.local
+converter/.env
+converter/.env.local
+
+# Logs & OS files
+logs/
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+coverage/

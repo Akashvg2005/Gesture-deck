@@ -1,0 +1,313 @@
+.guideBox {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  border-radius: 10px;
+  border: 1px solid var(--hairline);
+  background: var(--bg-stage);
+  transition:
+    border-color var(--dur-ui) var(--ease-out),
+    background-color var(--dur-ui) var(--ease-out);
+}
+
+.guideBoxWarn {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.svgFrame {
+  flex: 0 0 auto;
+  width: 96px;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-primary);
+}
+
+.guideText {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.guideHeading {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.guideCaption {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+/* Gesture Animations */
+.animSwipeLeft {
+  animation: swipeLeftAnim 1.8s var(--ease-in-out) infinite;
+}
+
+.animSwipeRight {
+  animation: swipeRightAnim 1.8s var(--ease-in-out) infinite;
+}
+
+.animSwipeUp {
+  animation: swipeUpAnim 1.8s var(--ease-in-out) infinite;
+}
+
+.animPulseRing {
+  transform-origin: center;
+  animation: holdRingAnim 1.6s var(--ease-out) infinite;
+}
+
+.animPinchMove {
+  animation: pinchMoveAnim 2s var(--ease-in-out) infinite;
+}
+
+.animLaserSweep {
+  animation: laserSweepAnim 2s var(--ease-in-out) infinite;
+}
+
+.animDrawHand {
+  animation: drawHandAnim 2.2s var(--ease-in-out) infinite;
+}
+
+.animThumbNodUp {
+  transform-origin: 48px 46px;
+  animation: thumbUpAnim 1.5s var(--ease-in-out) infinite;
+}
+
+.animThumbNodDown {
+  transform-origin: 48px 28px;
+  animation: thumbDownAnim 1.5s var(--ease-in-out) infinite;
+}
+
+.animFistCurl {
+  animation: fistCurlAnim 1.6s var(--ease-in-out) infinite;
+}
+
+.animIndexTap {
+  transform-origin: 48px 40px;
+  animation: indexTapAnim 1.6s var(--ease-in-out) infinite;
+}
+
+@keyframes indexTapAnim {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  45% {
+    transform: rotate(-30deg);
+  }
+}
+
+.animBlinkLid {
+  animation: blinkAnim 1.8s var(--ease-in-out) infinite;
+}
+
+.animBrowLift {
+  animation: browLiftAnim 1.6s var(--ease-in-out) infinite;
+}
+
+.animHeadTilt {
+  transform-origin: 48px 36px;
+  animation: headTiltAnim 1.8s var(--ease-in-out) infinite;
+}
+
+.animHeadTiltLeft {
+  transform-origin: 48px 36px;
+  animation: headTiltLeftAnim 1.8s var(--ease-in-out) infinite;
+}
+
+@keyframes blinkAnim {
+  0%,
+  20%,
+  45%,
+  100% {
+    transform: scaleY(1);
+  }
+  10%,
+  35% {
+    transform: scaleY(0.15);
+  }
+}
+
+@keyframes browLiftAnim {
+  0%,
+  100% {
+    transform: translateY(1px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes headTiltAnim {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(16deg);
+  }
+}
+
+@keyframes headTiltLeftAnim {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(-16deg);
+  }
+}
+
+@keyframes swipeLeftAnim {
+  0% {
+    transform: translateX(18px);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translateX(-16px);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(18px);
+    opacity: 0.45;
+  }
+}
+
+@keyframes swipeRightAnim {
+  0% {
+    transform: translateX(-16px);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translateX(18px);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(-16px);
+    opacity: 0.45;
+  }
+}
+
+@keyframes swipeUpAnim {
+  0% {
+    transform: translateY(12px);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translateY(-12px);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(12px);
+    opacity: 0.45;
+  }
+}
+
+@keyframes holdRingAnim {
+  0% {
+    stroke-dashoffset: 138;
+    opacity: 0.4;
+  }
+  75% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0.25;
+  }
+}
+
+@keyframes pinchMoveAnim {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  35% {
+    transform: translate(-10px, -6px);
+  }
+  70% {
+    transform: translate(10px, 4px);
+  }
+}
+
+@keyframes laserSweepAnim {
+  0%,
+  100% {
+    transform: translateX(-8px) rotate(-6deg);
+  }
+  50% {
+    transform: translateX(10px) rotate(6deg);
+  }
+}
+
+@keyframes drawHandAnim {
+  0%,
+  100% {
+    transform: translate(-10px, 4px);
+  }
+  33% {
+    transform: translate(0px, -8px);
+  }
+  66% {
+    transform: translate(12px, 4px);
+  }
+}
+
+@keyframes thumbUpAnim {
+  0%,
+  100% {
+    transform: translateY(3px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes thumbDownAnim {
+  0%,
+  100% {
+    transform: translateY(-3px);
+  }
+  50% {
+    transform: translateY(4px);
+  }
+}
+
+@keyframes fistCurlAnim {
+  0%,
+  100% {
+    transform: scale(1.04);
+  }
+  50% {
+    transform: scale(0.94);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animSwipeLeft,
+  .animSwipeRight,
+  .animSwipeUp,
+  .animPulseRing,
+  .animPinchMove,
+  .animLaserSweep,
+  .animDrawHand,
+  .animThumbNodUp,
+  .animThumbNodDown,
+  .animFistCurl,
+  .animBlinkLid,
+  .animBrowLift,
+  .animHeadTilt,
+  .animIndexTap {
+    animation: none;
+  }
+}
