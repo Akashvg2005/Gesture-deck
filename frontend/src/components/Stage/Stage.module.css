@@ -2,7 +2,13 @@
   position: relative;
   width: 100vw;
   height: 100vh;
-  background: var(--bg-stage);
+  background:
+    radial-gradient(
+      ellipse 78% 66% at 50% 48%,
+      rgba(214, 190, 150, 0.06) 0%,
+      rgba(23, 24, 27, 0) 68%
+    ),
+    var(--bg-stage);
   overflow: hidden;
   display: flex;
   align-items: center;
@@ -81,6 +87,10 @@
   height: auto;
   object-fit: contain;
   display: block;
+  border-radius: 12px;
+  box-shadow:
+    0 24px 64px rgba(7, 8, 10, 0.58),
+    0 0 0 1px var(--hairline);
 }
 
 .pdfWrapper {
@@ -98,39 +108,51 @@
   height: auto !important;
   object-fit: contain;
   display: block;
+  border-radius: 12px;
+  box-shadow:
+    0 24px 64px rgba(7, 8, 10, 0.6),
+    0 0 0 1px var(--hairline);
 }
 
 .proseFrame {
-  width: min(920px, 100%);
+  width: min(940px, 100%);
   max-height: 100%;
   overflow-y: auto;
-  padding: var(--space-8);
+  padding: clamp(28px, 4vw, 48px);
+  background: linear-gradient(180deg, #212227 0%, #1B1C20 100%);
+  border: 1px solid var(--hairline-strong);
+  border-radius: 18px;
+  box-shadow:
+    0 28px 68px rgba(7, 8, 10, 0.56),
+    inset 0 1px 0 rgba(242, 237, 228, 0.06);
   color: var(--text-primary);
   font-family: var(--font-ui);
 }
 
 .proseFrame :global(h1) {
   margin: 0 0 var(--space-4);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--hairline);
   font-family: var(--font-display);
   font-size: clamp(1.75rem, 3.2vw, 2.75rem);
   font-weight: 600;
   line-height: 1.15;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
   color: var(--text-primary);
 }
 
 .proseFrame :global(h2) {
   margin: var(--space-6) 0 var(--space-3);
   font-family: var(--font-display);
-  font-size: clamp(1.25rem, 2vw, 1.75rem);
+  font-size: clamp(1.25rem, 2vw, 1.7rem);
   font-weight: 500;
-  color: var(--text-primary);
+  color: var(--accent);
 }
 
 .proseFrame :global(p),
 .proseFrame :global(li) {
-  font-size: clamp(1rem, 1.35vw, 1.2rem);
-  line-height: 1.65;
+  font-size: clamp(1rem, 1.35vw, 1.18rem);
+  line-height: 1.7;
   color: var(--text-secondary);
 }
 
@@ -138,17 +160,25 @@
   color: var(--text-primary);
 }
 
+.proseFrame :global(blockquote) {
+  margin: var(--space-4) 0;
+  padding: var(--space-3) var(--space-4);
+  border-left: 2px solid var(--accent);
+  background: var(--bg-sand-tint);
+  border-radius: 0 10px 10px 0;
+}
+
 .proseFrame :global(code) {
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  color: var(--accent);
+  color: var(--accent-strong);
   background: var(--accent-soft);
-  padding: 2px 6px;
-  border-radius: 4px;
+  padding: 2px 7px;
+  border-radius: 5px;
   font-size: 0.9em;
 }
 
 .proseFrame :global(pre) {
-  background: var(--bg-panel);
+  background: var(--bg-stage-deep);
   border: 1px solid var(--hairline);
   border-radius: var(--radius-panel);
   padding: var(--space-4);
@@ -176,7 +206,7 @@
 }
 
 .proseFrame :global(th) {
-  color: var(--text-primary);
+  color: var(--accent);
   font-weight: 600;
 }
 
@@ -186,7 +216,7 @@
   word-break: break-word;
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 0.95rem;
-  line-height: 1.6;
+  line-height: 1.65;
   color: var(--text-primary);
 }
 
@@ -195,6 +225,10 @@
   max-height: 100%;
   object-fit: contain;
   background: var(--bg-letterbox);
+  border-radius: 12px;
+  box-shadow:
+    0 24px 64px rgba(7, 8, 10, 0.58),
+    0 0 0 1px var(--hairline);
 }
 
 /* 2.39:1 Letterbox Bars */
@@ -223,7 +257,7 @@
   height: max(0px, calc((100vh - (100vw / 2.39)) / 2));
 }
 
-/* Stage Vignette (stage only, above document, below controls) */
+/* Matte Stage Vignette */
 .vignette {
   position: absolute;
   inset: 0;
@@ -231,12 +265,12 @@
   z-index: 15;
   background: radial-gradient(
     circle at center,
-    transparent 45%,
-    rgba(0, 0, 0, 0.45) 100%
+    transparent 52%,
+    rgba(10, 11, 13, 0.44) 100%
   );
 }
 
-/* Fixed Full-Screen 128px Film Grain Overlay */
+/* Tactile Matte Mineral Grain */
 .grain {
   position: fixed;
   inset: 0;
@@ -253,11 +287,18 @@
   left: var(--space-8);
   bottom: var(--space-6);
   z-index: 30;
+  padding: 7px 14px;
+  background: var(--bg-panel);
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-card);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
   font-family: var(--font-display);
-  font-size: 12px;
+  font-size: 11px;
   letter-spacing: var(--tracking-label);
   font-variant-numeric: tabular-nums;
-  color: var(--text-secondary);
+  color: var(--accent);
   pointer-events: none;
   user-select: none;
 }
@@ -268,8 +309,15 @@
   right: var(--space-8);
   bottom: var(--space-6);
   z-index: 30;
+  padding: 8px 14px;
+  background: var(--bg-panel);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-card);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
   font-family: var(--font-display);
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 500;
   font-variant-numeric: tabular-nums;
   line-height: 1;
@@ -285,13 +333,13 @@
   color: var(--text-muted);
 }
 
-/* Bottom 1px Accent Progress Line */
+/* Bottom 2px Matte Sand Progress Line */
 .progressTrack {
   position: fixed;
   left: 0;
   right: 0;
   bottom: 0;
-  height: 1px;
+  height: 2px;
   background: var(--hairline);
   z-index: 35;
   pointer-events: none;
@@ -329,6 +377,7 @@
   background: var(--bg-panel);
   border: 1px solid var(--accent);
   border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-matte);
   backdrop-filter: blur(24px);
   color: var(--text-primary);
   font-size: 13px;

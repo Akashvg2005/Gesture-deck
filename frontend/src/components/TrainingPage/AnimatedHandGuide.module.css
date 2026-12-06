@@ -3,9 +3,9 @@
   align-items: center;
   gap: var(--space-4);
   padding: var(--space-3) var(--space-4);
-  border-radius: 10px;
-  border: 1px solid var(--hairline);
-  background: var(--bg-stage);
+  border-radius: 12px;
+  border: 1px solid var(--hairline-strong);
+  background: var(--bg-surface);
   transition:
     border-color var(--dur-ui) var(--ease-out),
     background-color var(--dur-ui) var(--ease-out);
@@ -67,6 +67,14 @@
 
 .animPinchMove {
   animation: pinchMoveAnim 2s var(--ease-in-out) infinite;
+}
+
+.animSpreadLeft {
+  animation: spreadLeftAnim 2s var(--ease-in-out) infinite;
+}
+
+.animSpreadRight {
+  animation: spreadRightAnim 2s var(--ease-in-out) infinite;
 }
 
 .animLaserSweep {
@@ -237,6 +245,26 @@
   }
   70% {
     transform: translate(10px, 4px);
+  }
+}
+
+@keyframes spreadLeftAnim {
+  0%,
+  100% {
+    transform: translateX(4px);
+  }
+  50% {
+    transform: translateX(-8px);
+  }
+}
+
+@keyframes spreadRightAnim {
+  0%,
+  100% {
+    transform: translateX(-4px);
+  }
+  50% {
+    transform: translateX(8px);
   }
 }
 

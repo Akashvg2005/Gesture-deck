@@ -8,6 +8,8 @@ export interface GestureReticleProps {
   y: number;
   visible: boolean;
   pinch?: boolean;
+  pointerMode?: boolean;
+  dwellProgress?: number;
   /** Increment to trigger a 700ms cooldown arc animation */
   cooldownKey?: number;
   cooldownMs?: number;
@@ -19,6 +21,8 @@ export function GestureReticle({
   y,
   visible,
   pinch = false,
+  pointerMode = false,
+  dwellProgress = 0,
   cooldownKey = 0,
   cooldownMs = 700,
   pixelUnits = false,
@@ -32,13 +36,47 @@ export function GestureReticle({
     '--cooldown-dur': `${cooldownMs}ms`,
   } as CSSProperties;
 
+  const clampedDwell = Math.max(0, Math.min(1, dwellProgress));
+  const dwellDashOffset = 94.25 * (1 - clampedDwell);
+
   return (
     <div
       className={`${styles.reticle} ${visible ? '' : styles.hidden}`}
       style={style}
       aria-hidden="true"
     >
-      <div className={`${styles.ring} ${pinch ? styles.ringPinch : ''}`} />
+      {pointerMode ? (
+        <svg
+          className={styles.pointerCursor}
+          viewBox="0 0 24 24"
+          width="22"
+          height="22"
+          fill="none"
+        >
+          <path
+            d="M4 3L10.5 20L13.5 13.5L20 10.5L4 3Z"
+            fill="var(--accent)"
+            stroke="var(--bg-stage)"
+            strokeWidth="1.6"
+            strokeLinejoin="round"
+          />
+        </svg>
+      ) : (
+        <div className={`${styles.ring} ${pinch ? styles.ringPinch : ''}`} />
+      )}
+
+      {visible && clampedDwell > 0.02 && (
+        <svg className={styles.dwellSvg} viewBox="0 0 34 34">
+          <circle
+            className={styles.dwellCircle}
+            cx="17"
+            cy="17"
+            r="15"
+            strokeDashoffset={dwellDashOffset}
+          />
+        </svg>
+      )}
+
       {visible && cooldownKey > 0 && (
         <svg
           key={cooldownKey}

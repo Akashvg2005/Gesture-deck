@@ -104,22 +104,27 @@ function renderAnimatedHandSvg(kind: GestureDiagramKind) {
       return (
         <svg viewBox="0 0 96 72" width="96" height="72" fill="none" aria-hidden="true">
           <g className={styles.animLaserSweep}>
-            <path d="M48 40V16" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" />
-            <circle cx="48" cy="12" r="5" stroke="var(--accent)" strokeWidth="1.5" />
-            <circle cx="48" cy="12" r="2" fill="var(--accent)" />
-            <rect x="36" y="36" width="24" height="22" rx="8" stroke="currentColor" strokeWidth="1.8" fill="var(--bg-stage)" />
-            <path d="M43 44H55" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+            <path d="M40 40V16" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" />
+            <rect x="30" y="36" width="20" height="22" rx="7" stroke="currentColor" strokeWidth="1.8" fill="var(--bg-stage)" />
+            <path d="M51 10L57 25L61 19L67 17L51 10Z" fill="var(--accent)" stroke="var(--bg-stage)" strokeWidth="1.4" strokeLinejoin="round" />
           </g>
         </svg>
       );
     case 'pinch':
       return (
         <svg viewBox="0 0 96 72" width="96" height="72" fill="none" aria-hidden="true">
-          <g className={styles.animPinchMove}>
-            <path d="M37 42C37 28 42 22 48 24" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
-            <path d="M58 42C58 28 54 22 48 24" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
-            <circle cx="48" cy="24" r="4" fill="var(--accent)" />
-            <rect x="36" y="40" width="24" height="18" rx="8" stroke="currentColor" strokeWidth="1.8" fill="var(--bg-stage)" />
+          <path d="M36 14H60M40 10L36 14L40 18M56 10L60 14L56 18" stroke="var(--accent)" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+          <g className={styles.animSpreadLeft}>
+            <path d="M24 44C24 33 27 28 32 30" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+            <path d="M38 44C38 33 36 28 32 30" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+            <circle cx="32" cy="30" r="3.2" fill="var(--accent)" />
+            <rect x="22" y="42" width="18" height="15" rx="6" stroke="currentColor" strokeWidth="1.6" fill="var(--bg-stage)" />
+          </g>
+          <g className={styles.animSpreadRight}>
+            <path d="M58 44C58 33 60 28 64 30" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+            <path d="M72 44C72 33 69 28 64 30" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+            <circle cx="64" cy="30" r="3.2" fill="var(--accent)" />
+            <rect x="56" y="42" width="18" height="15" rx="6" stroke="currentColor" strokeWidth="1.6" fill="var(--bg-stage)" />
           </g>
         </svg>
       );

@@ -51,19 +51,19 @@ const GESTURE_GUIDELINES: GestureGuideline[] = [
   },
   {
     id: 'laser',
-    name: 'Index Point — Laser Reticle',
-    chip: 'POINT',
+    name: 'Index Finger Up — Mouse Pointer',
+    chip: 'POINTER',
     howTo:
-      'Extend only your index finger and fold your middle, ring, and pinky fingers. Move your fingertip to steer the amber reticle.',
-    tip: 'Smoothed over the last 5 frames for steady pointing.',
+      'Extend only your index finger (middle, ring, and pinky folded) and move it naturally to steer the on-screen mouse pointer. Hold steady for 0.8s over any button or tool to click it.',
+    tip: 'Normal 1-finger pointing — smoothed over the last 5 frames.',
     keyboard: 'Mouse Pointer',
   },
   {
     id: 'pinch',
-    name: 'Pinch & Move / Two-Hand Spread — Zoom & Pan',
-    chip: 'ZOOM',
+    name: 'Two-Hand Spread / Contract — Zoom In & Out',
+    chip: 'ZOOM IN / OUT',
     howTo:
-      'Pinch thumb + index on one hand (to zoom 1.65× and pan smoothly) or pinch BOTH hands and spread/contract them apart to zoom smoothly up to 3.5× while panning the midpoint.',
+      'Pinch thumb + index on BOTH hands: spread hands APART to Zoom In (up to 3.5×), and bring hands TOGETHER to Zoom Out. Move both hands (or pinch-drag one hand while zoomed) to pan.',
     tip: 'Scroll wheel, drag slide when zoomed, or press 0 (or double-click) to reset.',
     keyboard: '+ / - / 0 / Scroll',
   },

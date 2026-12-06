@@ -6,8 +6,9 @@
   width: min(340px, calc(100vw - var(--space-8)));
   z-index: 33;
   background: var(--bg-panel);
-  border: 1px solid var(--hairline);
+  border: 1px solid var(--hairline-strong);
   border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-matte);
   backdrop-filter: blur(24px);
   -webkit-backdrop-filter: blur(24px);
   padding: var(--space-4);
@@ -37,10 +38,10 @@
 
 .title {
   font-size: 12px;
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: var(--tracking-label);
   text-transform: uppercase;
-  color: var(--text-secondary);
+  color: var(--accent);
 }
 
 .pageTag {

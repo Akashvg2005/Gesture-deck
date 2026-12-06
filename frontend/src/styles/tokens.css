@@ -1,25 +1,50 @@
 :root {
-  --bg-stage: #0E0F12;
-  --bg-panel: rgba(20, 21, 26, 0.72);
-  --bg-letterbox: #000000;
-  --text-primary: #F2EFE9;
-  --text-secondary: rgba(242, 239, 233, 0.56);
-  --text-muted: rgba(242, 239, 233, 0.32);
-  --accent: #E8B04B;
-  --accent-soft: rgba(232, 176, 75, 0.18);
-  --hairline: rgba(242, 239, 233, 0.08);
-  --grain-opacity: 0.03;
-  --font-ui: "Inter", "Geist", system-ui, sans-serif;
-  --font-display: "Geist", "Inter", sans-serif;
+  /* Charcoal & Matte Sand Surface Palette */
+  --bg-stage: #17181B;
+  --bg-stage-deep: #121316;
+  --bg-surface: #1F2024;
+  --bg-matte: #24262B;
+  --bg-panel: rgba(29, 30, 35, 0.90);
+  --bg-letterbox: #101113;
+  --bg-sand-tint: rgba(214, 190, 150, 0.06);
+
+  /* Typography & Ink */
+  --text-primary: #F2EDE4;
+  --text-secondary: rgba(242, 237, 228, 0.68);
+  --text-muted: rgba(242, 237, 228, 0.42);
+
+  /* Warm Matte Sand Accents */
+  --accent: #D6BE96;
+  --accent-strong: #E3CEAA;
+  --accent-soft: rgba(214, 190, 150, 0.14);
+  --accent-contrast: #17181B;
+
+  /* Matte Borders, Shadows & Tactile Grain */
+  --hairline: rgba(214, 190, 150, 0.14);
+  --hairline-strong: rgba(214, 190, 150, 0.28);
+  --shadow-matte:
+    0 16px 40px rgba(7, 8, 10, 0.46),
+    inset 0 1px 0 rgba(242, 237, 228, 0.06);
+  --shadow-card:
+    0 10px 26px rgba(7, 8, 10, 0.34),
+    inset 0 1px 0 rgba(242, 237, 228, 0.05);
+  --grain-opacity: 0.042;
+
+  /* Type & Scale */
+  --font-ui: "Inter", "Geist", "Segoe UI", system-ui, sans-serif;
+  --font-display: "Geist", "Inter", "Segoe UI", system-ui, sans-serif;
   --tracking-label: 0.14em;
+
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
   --space-4: 16px;
   --space-6: 24px;
   --space-8: 32px;
+
   --radius-pill: 999px;
-  --radius-panel: 14px;
+  --radius-panel: 16px;
+
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
   --dur-fast: 180ms;
@@ -45,6 +70,12 @@ body,
   font-family: var(--font-ui);
   overflow: hidden;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--hairline-strong) transparent;
 }
 
 :focus-visible {

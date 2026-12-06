@@ -2,7 +2,13 @@
   position: relative;
   width: 100vw;
   height: 100vh;
-  background: var(--bg-stage);
+  background:
+    radial-gradient(
+      ellipse 70% 50% at 35% 50%,
+      rgba(214, 190, 150, 0.05) 0%,
+      transparent 70%
+    ),
+    var(--bg-stage);
   color: var(--text-primary);
   font-family: var(--font-ui);
   display: flex;
@@ -107,13 +113,14 @@
 }
 
 .secondaryBtn {
-  background: transparent;
-  border: 1px solid var(--hairline);
+  background: var(--bg-surface);
+  border: 1px solid var(--hairline-strong);
   color: var(--text-primary);
 }
 
 .secondaryBtn:hover:not(:disabled) {
-  border-color: var(--text-secondary);
+  border-color: var(--accent);
+  background: var(--bg-matte);
 }
 
 .primaryBtn:disabled,
@@ -143,9 +150,10 @@
 .stagePanel {
   position: relative;
   min-height: 360px;
-  background: var(--bg-stage);
-  border: 1px solid var(--hairline);
+  background: linear-gradient(180deg, #1D1E23 0%, #16171A 100%);
+  border: 1px solid var(--hairline-strong);
   border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-matte);
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -312,8 +320,9 @@
 .coachCard {
   padding: var(--space-4);
   background: var(--bg-panel);
-  border: 1px solid var(--hairline);
+  border: 1px solid var(--hairline-strong);
   border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-card);
   backdrop-filter: blur(24px);
   display: flex;
   flex-direction: column;
@@ -413,7 +422,7 @@
   padding: var(--space-2) var(--space-3);
   border-radius: 10px;
   border: 1px solid var(--hairline);
-  background: transparent;
+  background: var(--bg-surface);
   color: var(--text-secondary);
   font-size: 12px;
   display: flex;

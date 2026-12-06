@@ -853,7 +853,7 @@ function describePose(
 
   switch (pose) {
     case 'laser':
-      return 'Laser Pointer';
+      return 'Mouse Pointer (1 Finger)';
     case 'draw':
       return 'Draw Mode';
     case 'erase':

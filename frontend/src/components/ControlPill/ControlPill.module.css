@@ -17,14 +17,15 @@
 }
 
 .pill {
-  height: 56px;
-  padding: 0 var(--space-4) 0 var(--space-6);
+  height: 54px;
+  padding: 0 var(--space-3) 0 var(--space-6);
   display: inline-flex;
   align-items: center;
   gap: var(--space-6);
   background: var(--bg-panel);
-  border: 1px solid var(--hairline);
+  border: 1px solid var(--hairline-strong);
   border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-matte);
   backdrop-filter: blur(24px);
   -webkit-backdrop-filter: blur(24px);
 }
@@ -44,7 +45,7 @@
 }
 
 .timerBtnRunning {
-  color: var(--text-primary);
+  color: var(--accent);
 }
 
 .timerBtn:hover {
@@ -54,7 +55,7 @@
 .divider {
   width: 1px;
   height: 18px;
-  background: var(--hairline);
+  background: var(--hairline-strong);
 }
 
 .pillCounter {
@@ -75,13 +76,13 @@
 
 .menuBtn {
   height: 36px;
-  padding: 0 var(--space-3);
+  padding: 0 var(--space-4);
   border-radius: var(--radius-pill);
-  border: 1px solid var(--hairline);
-  background: transparent;
+  border: 1px solid var(--hairline-strong);
+  background: var(--bg-sand-tint);
   color: var(--text-primary);
-  font-size: 12px;
-  font-weight: 500;
+  font-size: 11px;
+  font-weight: 600;
   letter-spacing: var(--tracking-label);
   text-transform: uppercase;
   cursor: pointer;
@@ -90,38 +91,41 @@
   gap: var(--space-2);
   transition:
     border-color var(--dur-fast) var(--ease-out),
-    background-color var(--dur-fast) var(--ease-out);
+    background-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
 }
 
 .menuBtn:hover {
   border-color: var(--accent);
-  background: var(--accent-soft);
+  background: var(--accent);
+  color: var(--accent-contrast);
 }
 
 .menuPanel {
   position: absolute;
   left: 50%;
-  bottom: calc(56px + var(--space-3));
+  bottom: calc(54px + var(--space-3));
   transform: translateX(-50%);
-  min-width: 250px;
+  min-width: 264px;
   max-height: calc(100vh - 110px);
   overflow-y: auto;
   padding: var(--space-2);
   background: var(--bg-panel);
-  border: 1px solid var(--hairline);
+  border: 1px solid var(--hairline-strong);
   border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-matte);
   backdrop-filter: blur(24px);
   -webkit-backdrop-filter: blur(24px);
   display: flex;
   flex-direction: column;
-  gap: var(--space-1);
+  gap: 2px;
 }
 
 .menuItem {
   width: 100%;
-  padding: var(--space-2) var(--space-3);
+  padding: 9px var(--space-3);
   border: none;
-  border-radius: 8px;
+  border-radius: 10px;
   background: transparent;
   color: var(--text-primary);
   font-size: 13px;
@@ -145,10 +149,10 @@
 }
 
 .menuHint {
-  font-size: 11px;
+  font-size: 10px;
   letter-spacing: var(--tracking-label);
   text-transform: uppercase;
-  color: var(--text-secondary);
+  color: var(--accent);
 }
 
 .menuSeparator {

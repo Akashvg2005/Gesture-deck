@@ -70,18 +70,18 @@ export const TRAINING_DRILLS: TrainingDrill[] = [
   {
     id: 'laser',
     diagram: 'laser',
-    title: 'Index Point (1 Finger) — Laser Reticle',
+    title: 'Index Finger Up — Mouse Pointer',
     instruction:
-      'Extend only your index finger and move it across the slide to steer the amber reticle.',
-    fallbackLabel: 'Simulate Point',
+      'Extend only your index finger and move it naturally across the slide to control the mouse pointer.',
+    fallbackLabel: 'Simulate Pointer',
   },
   {
     id: 'pinch',
     diagram: 'pinch',
-    title: 'Pinch & Move / Two-Hand Spread — Zoom & Pan',
+    title: 'Two-Hand Spread / Contract — Zoom In & Out',
     instruction:
-      'Pinch thumb & index with one hand and move to pan, OR pinch BOTH hands and spread/contract to zoom smoothly.',
-    fallbackLabel: 'Simulate Zoom/Pan',
+      'Pinch thumb & index on BOTH hands: spread hands apart to Zoom In, bring closer together to Zoom Out.',
+    fallbackLabel: 'Simulate Zoom In/Out',
   },
   {
     id: 'draw',
@@ -426,23 +426,33 @@ export function TrainingPage({
         });
       }
 
-      if (expectedId === 'pinch' && frame.pinch?.active) {
-        const { center, normalizedDistance } = frame.pinch;
+      if (expectedId === 'pinch' && (frame.twoHandZoom?.active || frame.pinch?.active)) {
+        const activeCenter = frame.twoHandZoom?.center ?? frame.pinch!.center;
+        const activeDist = frame.twoHandZoom?.span ?? frame.pinch!.normalizedDistance;
         if (!pinchAnchorRef.current) {
-          const nextZoom = zoom <= 1.05 ? 1.55 : zoom;
-          setZoom(nextZoom);
           pinchAnchorRef.current = {
-            x: center.x,
-            y: center.y,
-            dist: normalizedDistance,
-            zoom: nextZoom,
+            x: activeCenter.x,
+            y: activeCenter.y,
+            dist: activeDist,
+            zoom,
             panX: pan.x,
             panY: pan.y,
           };
         } else {
           const a = pinchAnchorRef.current;
-          const dx = center.x - a.x;
-          const dy = center.y - a.y;
+          if (frame.twoHandZoom?.active) {
+            const ratio = activeDist / Math.max(0.06, a.dist);
+            const nextZoom = Math.max(
+              0.5,
+              Math.min(3.5, Number((a.zoom * ratio).toFixed(2))),
+            );
+            setZoom(nextZoom);
+            if (Math.abs(ratio - 1) > 0.14) {
+              pinchMovedRef.current = true;
+            }
+          }
+          const dx = activeCenter.x - a.x;
+          const dy = activeCenter.y - a.y;
           setPan({
             x: a.panX + dx * slideBoxSize.width * 1.1,
             y: a.panY + dy * slideBoxSize.height * 1.1,
@@ -451,7 +461,7 @@ export function TrainingPage({
             pinchMovedRef.current = true;
           }
         }
-      } else if (!frame.pinch?.active) {
+      } else {
         pinchAnchorRef.current = null;
       }
     }

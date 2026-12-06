@@ -39,9 +39,9 @@ All gestures enforce a confidence threshold (default `72%`), `700 ms` default co
 | **Left Hand Pinch → Raise Index → Touch Thumb** | Previous slide | `ArrowLeft`, `ArrowUp`, `PageUp` |
 | **Face: Head Tilt Right (0.5s)** | Next slide | `ArrowRight` |
 | **Face: Head Tilt Left (0.5s)** | Previous slide | `ArrowLeft` |
-| **Two-Hand Pinch Spread/Contract** | Zoom & midpoint pan (`0.5×–3.5×`) | Scroll wheel / `+` / `-` / `0` / double-click |
-| **One-Hand Pinch (Thumb + Index) & Move** | Zoom (`1.65×`) & pan slide | Drag slide when zoomed |
-| **Index Finger Extended** | Laser pointer reticle | Mouse cursor |
+| **Two-Hand Pinch Spread / Contract** | Zoom In (`spread apart`) & Zoom Out (`bring together`) + pan (`0.5×–3.5×`) | Scroll wheel / `+` / `-` / `0` / double-click |
+| **One-Hand Pinch Drag (when zoomed)** | Pan around zoomed slide | Drag slide when zoomed |
+| **Index Finger Up (1 Finger)** | On-screen Mouse Pointer (0.8s hover to click controls) | Mouse cursor |
 | **Draw Pose (2 Fingers Up)** | Air-draw with Sidebar Toolkit (Pen, Marker, Highlighter, Brush) | `D` (draw), `K` (toolkit), `Z` (undo) |
 | **Three Fingers Up** | Selective Air Eraser | `E` |
 | **Open Palm (after Draw)** | Stop drawing | `D` / `Esc` |

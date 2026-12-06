@@ -82,19 +82,24 @@ export function GestureDiagram({ kind }: { kind: GestureDiagramKind }) {
     case 'laser':
       return (
         <svg viewBox="0 0 64 48" width="64" height="48" fill="none" aria-hidden="true">
-          <path d="M28 38V16" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-          <circle cx="28" cy="11" r="4" stroke="var(--accent)" strokeWidth="1.5" />
-          <circle cx="28" cy="11" r="1.5" fill="var(--accent)" />
-          <rect x="22" y="25" width="16" height="14" rx="5" stroke="currentColor" strokeWidth="1.5" />
+          <path d="M24 38V16" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+          <rect x="18" y="25" width="14" height="14" rx="5" stroke="currentColor" strokeWidth="1.5" />
+          <path d="M35 8L40 21L43 16L48 14L35 8Z" fill="var(--accent)" stroke="var(--bg-stage)" strokeWidth="1" strokeLinejoin="round" />
         </svg>
       );
     case 'pinch':
       return (
         <svg viewBox="0 0 64 48" width="64" height="48" fill="none" aria-hidden="true">
-          <path d="M22 30C22 20 26 16 31 18" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-          <path d="M38 30C38 20 35 16 31 18" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-          <circle cx="31" cy="18" r="3.5" fill="var(--accent)" />
-          <path d="M14 24H19M43 24H48" stroke="var(--accent)" strokeWidth="1.5" strokeLinecap="round" />
+          {/* Left pinched hand */}
+          <path d="M12 32C12 24 15 20 19 22" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
+          <path d="M24 32C24 24 22 20 19 22" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
+          <circle cx="19" cy="22" r="2.8" fill="var(--accent)" />
+          {/* Right pinched hand */}
+          <path d="M40 32C40 24 42 20 45 22" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
+          <path d="M52 32C52 24 49 20 45 22" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
+          <circle cx="45" cy="22" r="2.8" fill="var(--accent)" />
+          {/* Outward/inward zoom arrows */}
+          <path d="M26 12H38M29 9L26 12L29 15M35 9L38 12L35 15" stroke="var(--accent)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       );
     case 'draw':

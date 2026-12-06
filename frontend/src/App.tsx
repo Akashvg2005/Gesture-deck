@@ -140,6 +140,8 @@ function StageApplication() {
     y: 0.5,
     visible: false,
     pinch: false,
+    pointerMode: false,
+    dwellProgress: 0,
     cooldownKey: 0,
   });
 
@@ -173,6 +175,11 @@ function StageApplication() {
     startPanX: number;
     startPanY: number;
   } | null>(null);
+  const dwellRef = useRef<{
+    target: HTMLElement | null;
+    startTime: number;
+    lastClickAt: number;
+  }>({ target: null, startTime: 0, lastClickAt: -Infinity });
 
   const emitChip = useCallback((label: GestureChipLabel) => {
     setChipState((prev) => ({ label, key: prev.key + 1 }));
@@ -442,15 +449,25 @@ function StageApplication() {
     (frame: GestureFrameResult) => {
       if (!frame.handVisible || !frame.reticlePos) {
         setReticleState((prev) =>
-          prev.visible ? { ...prev, visible: false, pinch: false } : prev,
+          prev.visible
+            ? {
+                ...prev,
+                visible: false,
+                pinch: false,
+                pointerMode: false,
+                dwellProgress: 0,
+              }
+            : prev,
         );
         lastPoseRef.current = 'none';
+        dwellRef.current.target = null;
         if (liveGestureStrokeRef.current) {
           addStrokeToPage(currentIndexRef.current, liveGestureStrokeRef.current);
           liveGestureStrokeRef.current = null;
           setActiveGestureStroke(null);
         }
         pinchAnchorRef.current = null;
+        twoHandAnchorRef.current = null;
         return;
       }
 
@@ -459,8 +476,56 @@ function StageApplication() {
         if (frame.pose === 'laser') emitChip('POINT');
         else if (frame.pose === 'draw') emitChip('DRAW');
         else if (frame.pose === 'erase') emitChip('ERASE');
-        else if (frame.pose === 'pinch') emitChip('ZOOM');
+        else if (frame.twoHandZoom?.active) emitChip('ZOOM');
         lastPoseRef.current = frame.pose;
+      }
+
+      // Normal 1-finger Index Mouse Pointer: move cursor + dwell-click UI controls
+      const isPointerMode = frame.pose === 'laser' && Boolean(frame.pointer);
+      let dwellProgress = 0;
+
+      if (isPointerMode) {
+        if (frame.reticlePos.y > 0.78) {
+          scheduleIdleHide();
+        }
+        const now = performance.now();
+        const px = Math.max(
+          0,
+          Math.min(window.innerWidth - 1, frame.reticlePos.x * window.innerWidth),
+        );
+        const py = Math.max(
+          0,
+          Math.min(window.innerHeight - 1, frame.reticlePos.y * window.innerHeight),
+        );
+        const hit =
+          typeof document.elementFromPoint === 'function'
+            ? document.elementFromPoint(px, py)
+            : null;
+        const interactive = hit?.closest(
+          'button:not(:disabled), [role="menuitem"], [role="button"], input, a',
+        ) as HTMLElement | null;
+
+        if (interactive) {
+          scheduleIdleHide();
+          if (dwellRef.current.target !== interactive) {
+            dwellRef.current.target = interactive;
+            dwellRef.current.startTime = now;
+          } else if (now - dwellRef.current.lastClickAt >= 1200) {
+            const elapsed = now - dwellRef.current.startTime;
+            dwellProgress = Math.min(1, elapsed / 850);
+            if (elapsed >= 850) {
+              dwellRef.current.lastClickAt = now;
+              dwellRef.current.startTime = now;
+              interactive.click();
+              bumpCooldown();
+              dwellProgress = 0;
+            }
+          }
+        } else {
+          dwellRef.current.target = null;
+        }
+      } else {
+        dwellRef.current.target = null;
       }
 
       setReticleState((prev) => ({
@@ -469,6 +534,8 @@ function StageApplication() {
         y: frame.reticlePos!.y,
         visible: true,
         pinch: frame.pose === 'pinch',
+        pointerMode: isPointerMode,
+        dwellProgress,
       }));
 
       // Catmull-Rom air drawing (respects sidebar toolkit preset, color & stroke scale)
@@ -557,44 +624,27 @@ function StageApplication() {
       } else {
         twoHandAnchorRef.current = null;
 
-        // Single-hand Pinch zoom & clamped pan
-        if (frame.pinch?.active) {
+        // Single-hand Pinch pans smoothly once zoomed in (two-hand spread controls zoom)
+        if (frame.pinch?.active && zoomRef.current > 1.05) {
           const { center, normalizedDistance } = frame.pinch;
           if (!pinchAnchorRef.current) {
-            const initialZoom = zoomRef.current <= 1.05 ? 1.65 : zoomRef.current;
-            if (initialZoom !== zoomRef.current) {
-              setZoom(initialZoom);
-            }
             pinchAnchorRef.current = {
               handX: center.x,
               handY: center.y,
               startDist: normalizedDistance,
-              startZoom: initialZoom,
+              startZoom: zoomRef.current,
               startPanX: panRef.current.x,
               startPanY: panRef.current.y,
             };
-            emitChip('ZOOM');
           } else {
             const anchor = pinchAnchorRef.current;
-            const distDelta = normalizedDistance - anchor.startDist;
-            let nextZoom = anchor.startZoom;
-            if (Math.abs(distDelta) > 0.045) {
-              nextZoom = Math.max(
-                MIN_ZOOM,
-                Math.min(
-                  MAX_ZOOM,
-                  Number((anchor.startZoom + distDelta * 3.8).toFixed(2)),
-                ),
-              );
-              setZoom(nextZoom);
-            }
             const dx = center.x - anchor.handX;
             const dy = center.y - anchor.handY;
             setPan(
               clampPan(
                 anchor.startPanX + dx * window.innerWidth * 1.15,
                 anchor.startPanY + dy * window.innerHeight * 1.15,
-                nextZoom,
+                zoomRef.current,
               ),
             );
           }
@@ -603,7 +653,7 @@ function StageApplication() {
         }
       }
     },
-    [addStrokeToPage, clampPan, emitChip, eraseCurrentAtPoint],
+    [addStrokeToPage, bumpCooldown, clampPan, emitChip, eraseCurrentAtPoint, scheduleIdleHide],
   );
 
   const {
@@ -1093,6 +1143,8 @@ function StageApplication() {
             y={reticleState.y}
             visible={reticleState.visible}
             pinch={reticleState.pinch}
+            pointerMode={reticleState.pointerMode}
+            dwellProgress={reticleState.dwellProgress}
             cooldownKey={reticleState.cooldownKey}
             cooldownMs={settings.cooldownMs}
           />

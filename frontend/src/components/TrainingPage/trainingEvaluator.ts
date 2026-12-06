@@ -19,7 +19,7 @@ export interface TrainingEvalResult {
 function describeDetectedPose(pose: GesturePose): string {
   switch (pose) {
     case 'laser':
-      return 'Index Point (1 finger)';
+      return 'Mouse Pointer (1 finger)';
     case 'draw':
       return 'Two Fingers Up (Draw)';
     case 'erase':
@@ -323,13 +323,13 @@ export function evaluateTrainingFrame({
         if (laserHoldFrames >= 10) {
           return {
             status: 'correct',
-            message: 'Correct! Laser pointer locked. Moving to next action…',
+            message: 'Correct! Mouse pointer verified. Moving to next action…',
             progress: 1,
           };
         }
         return {
           status: 'in_progress',
-          message: `Good! Aim with index finger (${Math.round(p * 100)}%)…`,
+          message: `Good! Move index finger as mouse pointer (${Math.round(p * 100)}%)…`,
           progress: p,
         };
       }
@@ -342,7 +342,7 @@ export function evaluateTrainingFrame({
       }
       return {
         status: 'idle',
-        message: 'Extend only your index finger and fold the other fingers.',
+        message: 'Extend only your index finger to move the on-screen mouse pointer.',
         progress: 0,
       };
 
@@ -351,13 +351,13 @@ export function evaluateTrainingFrame({
         if (pinchMoved || frame.twoHandZoom?.active) {
           return {
             status: 'correct',
-            message: 'Correct! Pinch zoom & pan verified. Moving to next action…',
+            message: 'Correct! Two-hand Zoom In / Out verified. Moving to next action…',
             progress: 1,
           };
         }
         return {
           status: 'in_progress',
-          message: 'Pinch locked! Move your hand to pan, or pinch both hands and spread.',
+          message: 'Pinch both hands and spread apart to Zoom In, or bring together to Zoom Out.',
           progress: 0.6,
         };
       }
@@ -370,7 +370,7 @@ export function evaluateTrainingFrame({
       }
       return {
         status: 'idle',
-        message: 'Touch thumb and index tips together, then move your hand.',
+        message: 'Pinch both hands and spread apart to Zoom In, or bring together to Zoom Out.',
         progress: 0,
       };
 

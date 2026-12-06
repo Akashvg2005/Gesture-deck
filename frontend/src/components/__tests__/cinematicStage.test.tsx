@@ -389,8 +389,8 @@ describe('Cinematic Stage UI (Phases 1–3)', () => {
     expect(container.textContent).toContain('How to Set Up & Present with Gestures');
     expect(container.textContent).toContain('Right Hand Pinch-Tap — Next Page');
     expect(container.textContent).toContain('Left Hand Pinch-Tap — Previous Page');
-    expect(container.textContent).toContain('Index Point — Laser Reticle');
-    expect(container.textContent).toContain('Pinch & Move / Two-Hand Spread — Zoom & Pan');
+    expect(container.textContent).toContain('Index Finger Up — Mouse Pointer');
+    expect(container.textContent).toContain('Two-Hand Spread / Contract — Zoom In & Out');
     expect(container.textContent).toContain('Two Fingers Up — Air Draw & Sidebar Toolkit');
     expect(container.textContent).toContain('Three Fingers Up — Air Eraser');
     expect(container.textContent).toContain('Face: Double Blink — Clear All Drawings');
