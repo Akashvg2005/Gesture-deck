@@ -2,6 +2,7 @@
   "name": "gesturedeck",
   "private": true,
   "version": "0.1.0",
+  "homepage": "https://akashvg2005.github.io/Gesture-deck/",
   "description": "GestureDeck (GD) — Browser-based, gesture-controlled presentation platform",
   "scripts": {
     "dev": "npm --prefix frontend run dev",

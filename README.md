@@ -1,6 +1,8 @@
 # GestureDeck (GD)
 
-A browser-based, touch-free, local-first presentation platform controlled by hand gestures through your laptop webcam — designed for college technical talks (IEEE, TPC), placement workshops, and live event hosting.
+> **Live App:** https://akashvg2005.github.io/Gesture-deck/
+
+A browser-based, touch-free, local-first presentation platform controlled by hand gestures, head tilt, and mobile touch — designed for technical talks, classrooms, workshops, and live event hosting.
 
 ## Key Features
 
