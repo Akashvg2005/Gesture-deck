@@ -4,6 +4,7 @@ import {
   useState,
   type PointerEvent,
   type ReactNode,
+  type TouchEvent,
   type WheelEvent,
 } from 'react';
 import type { DeckDocument, DeckPage } from '../../types/document';
@@ -20,7 +21,10 @@ interface StageProps {
   allowDragPan?: boolean;
   onPanChange?: (pan: { x: number; y: number }) => void;
   onWheelZoom?: (deltaY: number) => void;
+  onZoomChange?: (nextZoom: number) => void;
   onResetZoom?: () => void;
+  onPrevPage?: () => void;
+  onNextPage?: () => void;
   isLoading: boolean;
   errorMessage: string | null;
   children?: ReactNode;
@@ -102,7 +106,10 @@ export function Stage({
   allowDragPan = false,
   onPanChange,
   onWheelZoom,
+  onZoomChange,
   onResetZoom,
+  onPrevPage,
+  onNextPage,
   isLoading,
   errorMessage,
   children,
@@ -114,6 +121,15 @@ export function Stage({
     pointerY: number;
     panX: number;
     panY: number;
+  } | null>(null);
+  const touchSwipeRef = useRef<{
+    startX: number;
+    startY: number;
+    startTime: number;
+  } | null>(null);
+  const touchPinchRef = useRef<{
+    startDist: number;
+    startZoom: number;
   } | null>(null);
 
   const prevIndexRef = useRef(currentIndex);
@@ -221,6 +237,67 @@ export function Stage({
     }
   };
 
+  const handleTouchStart = (e: TouchEvent<HTMLElement>) => {
+    if (!allowDragPan) return;
+    if (e.touches.length === 2 && onZoomChange) {
+      touchSwipeRef.current = null;
+      const t0 = e.touches[0];
+      const t1 = e.touches[1];
+      touchPinchRef.current = {
+        startDist: Math.hypot(t0.clientX - t1.clientX, t0.clientY - t1.clientY),
+        startZoom: zoom,
+      };
+      return;
+    }
+    if (e.touches.length === 1 && zoom <= 1.05) {
+      touchSwipeRef.current = {
+        startX: e.touches[0].clientX,
+        startY: e.touches[0].clientY,
+        startTime: Date.now(),
+      };
+    }
+  };
+
+  const handleTouchMove = (e: TouchEvent<HTMLElement>) => {
+    if (
+      allowDragPan &&
+      e.touches.length === 2 &&
+      touchPinchRef.current &&
+      onZoomChange
+    ) {
+      const t0 = e.touches[0];
+      const t1 = e.touches[1];
+      const dist = Math.hypot(t0.clientX - t1.clientX, t0.clientY - t1.clientY);
+      const ratio = dist / Math.max(20, touchPinchRef.current.startDist);
+      const next = Math.max(
+        0.5,
+        Math.min(3.5, Number((touchPinchRef.current.startZoom * ratio).toFixed(2))),
+      );
+      onZoomChange(next);
+    }
+  };
+
+  const handleTouchEnd = (e: TouchEvent<HTMLElement>) => {
+    if (e.touches.length < 2) {
+      touchPinchRef.current = null;
+    }
+    if (
+      allowDragPan &&
+      touchSwipeRef.current &&
+      e.changedTouches.length === 1 &&
+      zoom <= 1.05
+    ) {
+      const dx = e.changedTouches[0].clientX - touchSwipeRef.current.startX;
+      const dy = e.changedTouches[0].clientY - touchSwipeRef.current.startY;
+      const dt = Date.now() - touchSwipeRef.current.startTime;
+      touchSwipeRef.current = null;
+      if (dt < 600 && Math.abs(dx) >= 48 && Math.abs(dx) > Math.abs(dy) * 1.35) {
+        if (dx < 0) onNextPage?.();
+        else onPrevPage?.();
+      }
+    }
+  };
+
   return (
     <main
       className={`${styles.stage} ${letterbox ? styles.letterboxActive : ''} ${
@@ -231,6 +308,9 @@ export function Stage({
       onPointerMove={handlePointerMove}
       onPointerUp={handlePointerUp}
       onPointerCancel={handlePointerUp}
+      onTouchStart={handleTouchStart}
+      onTouchMove={handleTouchMove}
+      onTouchEnd={handleTouchEnd}
       onWheel={handleWheel}
       onDoubleClick={() => {
         if (zoom !== 1) onResetZoom?.();
@@ -278,11 +358,16 @@ export function Stage({
       <div className={styles.letterboxBarTop} aria-hidden="true" />
       <div className={styles.letterboxBarBottom} aria-hidden="true" />
 
-      {/* Bottom-Left Zoom Readout when zoomed */}
+      {/* Bottom-Left Zoom Readout when zoomed (tap/click to reset) */}
       {Math.abs(zoom - 1) > 0.02 && (
-        <div className={styles.zoomBadge} aria-hidden="true">
-          {Math.round(zoom * 100)}% · 0 TO RESET
-        </div>
+        <button
+          type="button"
+          className={styles.zoomBadge}
+          onClick={() => onResetZoom?.()}
+          aria-label="Reset zoom to 100%"
+        >
+          {Math.round(zoom * 100)}% · RESET
+        </button>
       )}
 
       {/* Bottom-Right Tabular Page Counter */}

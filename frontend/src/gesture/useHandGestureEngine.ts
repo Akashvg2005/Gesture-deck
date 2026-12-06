@@ -134,14 +134,34 @@ export function useHandGestureEngine({
           width: { ideal: 640 },
           height: { ideal: 480 },
           frameRate: { ideal: 30, max: 30 },
-          ...(chosenCamera ? { deviceId: { exact: chosenCamera } } : {}),
+          ...(chosenCamera
+            ? { deviceId: { exact: chosenCamera } }
+            : { facingMode: { ideal: 'user' } }),
+        };
+
+        const openStreamWithFallback = async (): Promise<MediaStream> => {
+          try {
+            return await navigator.mediaDevices.getUserMedia({
+              video: videoConstraints,
+              audio: false,
+            });
+          } catch (camErr) {
+            if (
+              camErr instanceof DOMException &&
+              (camErr.name === 'OverconstrainedError' ||
+                camErr.name === 'ConstraintNotSatisfiedError')
+            ) {
+              return navigator.mediaDevices.getUserMedia({
+                video: { facingMode: 'user' },
+                audio: false,
+              });
+            }
+            throw camErr;
+          }
         };
 
         const [stream, landmarker, faceLandmarker] = await Promise.all([
-          navigator.mediaDevices.getUserMedia({
-            video: videoConstraints,
-            audio: false,
-          }),
+          openStreamWithFallback(),
           getHandLandmarker(),
           settings.enableFaceGestures
             ? getFaceLandmarker().catch(() => null)

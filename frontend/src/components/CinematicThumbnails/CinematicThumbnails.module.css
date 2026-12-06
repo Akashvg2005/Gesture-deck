@@ -62,3 +62,16 @@
 .thumbActive .thumbNumber {
   color: var(--accent);
 }
+
+@media (max-width: 640px) {
+  .strip {
+    left: var(--space-3);
+    right: var(--space-3);
+    bottom: calc(64px + env(safe-area-inset-bottom));
+    height: 82px;
+  }
+
+  .thumbBtn {
+    height: 62px;
+  }
+}

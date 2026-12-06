@@ -89,7 +89,9 @@ describe('Cinematic Stage UI (Phases 1–3)', () => {
     expect(progress?.getAttribute('aria-valuemax')).toBe('18');
   });
 
-  it('renders ControlPill with timer, counter, and full Phase 2-3 menu', () => {
+  it('renders ControlPill with timer, counter, quick prev/next buttons, and full Phase 2-3 menu', () => {
+    const onPrevPage = vi.fn();
+    const onNextPage = vi.fn();
     act(() => {
       root.render(
         <ControlPill
@@ -112,8 +114,8 @@ describe('Cinematic Stage UI (Phases 1–3)', () => {
           onCloseMenu={() => {}}
           onToggleTimer={() => {}}
           onResetTimer={() => {}}
-          onPrevPage={() => {}}
-          onNextPage={() => {}}
+          onPrevPage={onPrevPage}
+          onNextPage={onNextPage}
           onOpenFile={() => {}}
           onLoadSample={() => {}}
           onToggleThumbnails={() => {}}
@@ -137,6 +139,15 @@ describe('Cinematic Stage UI (Phases 1–3)', () => {
     expect(container.textContent).toContain('Presenter View');
     expect(container.textContent).toContain('Start Gestures');
     expect(container.querySelector('[role="menu"]')).not.toBeNull();
+
+    const prevQuick = container.querySelector('[aria-label="Previous slide"]') as HTMLButtonElement;
+    const nextQuick = container.querySelector('[aria-label="Next slide"]') as HTMLButtonElement;
+    act(() => {
+      prevQuick?.click();
+      nextQuick?.click();
+    });
+    expect(onPrevPage).toHaveBeenCalledTimes(1);
+    expect(onNextPage).toHaveBeenCalledTimes(1);
   });
 
   it('renders GestureChip with aria-live="polite" and auto-hides after 1380ms', () => {

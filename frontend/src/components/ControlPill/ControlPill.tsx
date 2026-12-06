@@ -421,17 +421,39 @@ export function ControlPill({
 
         <span className={styles.divider} aria-hidden="true" />
 
-        <div
-          className={styles.pillCounter}
-          aria-label={`Page ${currentIndex + 1} of ${totalPages}`}
-        >
-          <span className={styles.counterCurrent}>
-            {formatPageNumber(currentIndex + 1)}
-          </span>
-          <span className={styles.counterTotal}>
-            {' '}
-            / {formatPageNumber(totalPages)}
-          </span>
+        <div className={styles.navCluster}>
+          <button
+            type="button"
+            className={styles.navIconBtn}
+            aria-label="Previous slide"
+            disabled={currentIndex <= 0}
+            onClick={onPrevPage}
+          >
+            ‹
+          </button>
+
+          <div
+            className={styles.pillCounter}
+            aria-label={`Page ${currentIndex + 1} of ${totalPages}`}
+          >
+            <span className={styles.counterCurrent}>
+              {formatPageNumber(currentIndex + 1)}
+            </span>
+            <span className={styles.counterTotal}>
+              {' '}
+              / {formatPageNumber(totalPages)}
+            </span>
+          </div>
+
+          <button
+            type="button"
+            className={styles.navIconBtn}
+            aria-label="Next slide"
+            disabled={currentIndex >= totalPages - 1}
+            onClick={onNextPage}
+          >
+            ›
+          </button>
         </div>
 
         <span className={styles.divider} aria-hidden="true" />

@@ -1,7 +1,8 @@
 .stage {
   position: relative;
-  width: 100vw;
+  width: 100%;
   height: 100vh;
+  height: 100dvh;
   background:
     radial-gradient(
       ellipse 78% 66% at 50% 48%,
@@ -10,6 +11,7 @@
     ),
     var(--bg-stage);
   overflow: hidden;
+  touch-action: none;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -118,7 +120,9 @@
   width: min(940px, 100%);
   max-height: 100%;
   overflow-y: auto;
-  padding: clamp(28px, 4vw, 48px);
+  touch-action: pan-y;
+  -webkit-overflow-scrolling: touch;
+  padding: clamp(24px, 4vw, 48px);
   background: linear-gradient(180deg, #212227 0%, #1B1C20 100%);
   border: 1px solid var(--hairline-strong);
   border-radius: 18px;
@@ -285,8 +289,8 @@
 .zoomBadge {
   position: fixed;
   left: var(--space-8);
-  bottom: var(--space-6);
-  z-index: 30;
+  bottom: calc(var(--space-6) + env(safe-area-inset-bottom));
+  z-index: 33;
   padding: 7px 14px;
   background: var(--bg-panel);
   border: 1px solid var(--hairline-strong);
@@ -299,8 +303,13 @@
   letter-spacing: var(--tracking-label);
   font-variant-numeric: tabular-nums;
   color: var(--accent);
-  pointer-events: none;
+  cursor: pointer;
   user-select: none;
+}
+
+.zoomBadge:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
 }
 
 /* Bottom-Right Page Counter */
@@ -411,5 +420,33 @@
   .progressLoading {
     animation: none;
     transform: scaleX(0.5);
+  }
+}
+
+@media (max-width: 640px) {
+  .viewport {
+    padding: var(--space-3) var(--space-3) calc(74px + env(safe-area-inset-bottom));
+  }
+
+  .proseFrame {
+    padding: var(--space-4);
+    border-radius: 14px;
+  }
+
+  .pageCounter {
+    display: none;
+  }
+
+  .zoomBadge {
+    left: var(--space-3);
+    bottom: auto;
+    top: calc(var(--space-3) + env(safe-area-inset-top));
+  }
+
+  .errorBanner {
+    top: calc(var(--space-3) + env(safe-area-inset-top));
+    left: var(--space-3);
+    right: var(--space-3);
+    max-width: none;
   }
 }

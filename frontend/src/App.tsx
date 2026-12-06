@@ -201,10 +201,14 @@ function StageApplication() {
 
   useEffect(() => {
     scheduleIdleHide();
-    const onMouseMove = () => scheduleIdleHide();
-    window.addEventListener('mousemove', onMouseMove, { passive: true });
+    const onWake = () => scheduleIdleHide();
+    window.addEventListener('mousemove', onWake, { passive: true });
+    window.addEventListener('pointerdown', onWake, { passive: true });
+    window.addEventListener('touchstart', onWake, { passive: true });
     return () => {
-      window.removeEventListener('mousemove', onMouseMove);
+      window.removeEventListener('mousemove', onWake);
+      window.removeEventListener('pointerdown', onWake);
+      window.removeEventListener('touchstart', onWake);
       if (idleTimerRef.current !== null) {
         window.clearTimeout(idleTimerRef.current);
       }
@@ -1119,10 +1123,16 @@ function StageApplication() {
               return next;
             });
           }}
+          onZoomChange={(next) => {
+            setZoom(next);
+            setPan((p) => clampPan(p.x, p.y, next));
+          }}
           onResetZoom={() => {
             setZoom(1);
             setPan({ x: 0, y: 0 });
           }}
+          onPrevPage={goPrev}
+          onNextPage={goNext}
         >
           <AnnotationLayer
             strokes={currentStrokes}

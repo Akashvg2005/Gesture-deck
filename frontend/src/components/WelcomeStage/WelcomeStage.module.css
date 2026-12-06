@@ -1,7 +1,9 @@
 .welcome {
   position: relative;
-  width: 100vw;
-  height: 100vh;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  height: 100%;
   background:
     radial-gradient(
       ellipse 70% 58% at 50% 45%,
@@ -11,7 +13,9 @@
     var(--bg-stage);
   color: var(--text-primary);
   font-family: var(--font-ui);
-  overflow: hidden;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -498,5 +502,50 @@
 
   .highlightsGrid {
     animation: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .welcome {
+    align-items: flex-start;
+    padding: max(var(--space-4), env(safe-area-inset-top)) var(--space-3)
+      max(var(--space-6), env(safe-area-inset-bottom));
+  }
+
+  .frame {
+    padding: var(--space-6) var(--space-4);
+    gap: var(--space-4);
+    border-radius: 16px;
+  }
+
+  .orbits {
+    width: 340px;
+    height: 340px;
+  }
+
+  .orbitRingOuter {
+    width: 320px;
+    height: 320px;
+  }
+
+  .orbitRingInner {
+    width: 230px;
+    height: 230px;
+  }
+
+  .actions {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .primaryBtn,
+  .secondaryBtn,
+  .getStartedBtn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .cueStrip {
+    gap: var(--space-2) var(--space-3);
   }
 }

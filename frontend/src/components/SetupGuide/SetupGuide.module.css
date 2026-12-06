@@ -1,7 +1,8 @@
 .setup {
   position: relative;
-  width: 100vw;
+  width: 100%;
   height: 100vh;
+  height: 100dvh;
   background:
     radial-gradient(
       ellipse 70% 45% at 50% 0%,
@@ -12,6 +13,8 @@
   color: var(--text-primary);
   font-family: var(--font-ui);
   overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
   padding: var(--space-8);
 }
 
@@ -461,5 +464,24 @@
   .grain,
   .vignette {
     display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .setup {
+    padding: var(--space-4) var(--space-3) max(var(--space-6), env(safe-area-inset-bottom));
+  }
+
+  .gestureGrid,
+  .stepsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .headerActions {
+    width: 100%;
+  }
+
+  .headerActions > button {
+    flex: 1 1 auto;
   }
 }
